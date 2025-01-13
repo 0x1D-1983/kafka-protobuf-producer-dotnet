@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package KafkaProtobufProducer.Data;
+
+option csharp_namespace = "KafkaProtobufProducer.Data";
+
+import "google/protobuf/timestamp.proto";
+  
+message Order {
+    int64 OrderId = 1;
+    string Product = 2;
+    OrderSide Side = 3;
+    double Size = 4;
+    double Price = 5;
+    google.protobuf.Timestamp EntryDate = 6;
+}
+
+enum OrderSide {
+  Ask = 0;
+  Bid = 1;
+}
