@@ -39,9 +39,9 @@ public class Worker : BackgroundService
         {
             Order order = new Order
             {
-                OrderId = 204,
+                OrderId = 208,
                 Product = "AAPL",
-                Side = OrderSide.Ask,
+                Side = OrderSide.Bid,
                 Size = 100,
                 Price = 236.85,
                 EntryDate = Google.Protobuf.WellKnownTypes.Timestamp.FromDateTime(new DateTime(2025, 1, 10, 9, 0, 0, DateTimeKind.Utc))

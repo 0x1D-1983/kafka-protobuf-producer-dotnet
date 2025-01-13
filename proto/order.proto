@@ -5,6 +5,7 @@ package KafkaProtobufProducer.Data;
 option csharp_namespace = "KafkaProtobufProducer.Data";
 
 import "google/protobuf/timestamp.proto";
+import "order-side.proto";
   
 message Order {
     int64 OrderId = 1;
@@ -13,9 +14,4 @@ message Order {
     double Size = 4;
     double Price = 5;
     google.protobuf.Timestamp EntryDate = 6;
-}
-
-enum OrderSide {
-  Ask = 0;
-  Bid = 1;
 }

@@ -25,30 +25,21 @@ namespace KafkaProtobufProducer.Data {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
             "CgtvcmRlci5wcm90bxIaS2Fma2FQcm90b2J1ZlByb2R1Y2VyLkRhdGEaH2dv",
-            "b2dsZS9wcm90b2J1Zi90aW1lc3RhbXAucHJvdG8iqgEKBU9yZGVyEg8KB09y",
-            "ZGVySWQYASABKAMSDwoHUHJvZHVjdBgCIAEoCRIzCgRTaWRlGAMgASgOMiUu",
-            "S2Fma2FQcm90b2J1ZlByb2R1Y2VyLkRhdGEuT3JkZXJTaWRlEgwKBFNpemUY",
-            "BCABKAESDQoFUHJpY2UYBSABKAESLQoJRW50cnlEYXRlGAYgASgLMhouZ29v",
-            "Z2xlLnByb3RvYnVmLlRpbWVzdGFtcCodCglPcmRlclNpZGUSBwoDQXNrEAAS",
-            "BwoDQmlkEAFCHaoCGkthZmthUHJvdG9idWZQcm9kdWNlci5EYXRhYgZwcm90",
-            "bzM="));
+            "b2dsZS9wcm90b2J1Zi90aW1lc3RhbXAucHJvdG8aEG9yZGVyLXNpZGUucHJv",
+            "dG8iqgEKBU9yZGVyEg8KB09yZGVySWQYASABKAMSDwoHUHJvZHVjdBgCIAEo",
+            "CRIzCgRTaWRlGAMgASgOMiUuS2Fma2FQcm90b2J1ZlByb2R1Y2VyLkRhdGEu",
+            "T3JkZXJTaWRlEgwKBFNpemUYBCABKAESDQoFUHJpY2UYBSABKAESLQoJRW50",
+            "cnlEYXRlGAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIdqgIa",
+            "S2Fma2FQcm90b2J1ZlByb2R1Y2VyLkRhdGFiBnByb3RvMw=="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
-          new pbr::FileDescriptor[] { global::Google.Protobuf.WellKnownTypes.TimestampReflection.Descriptor, },
-          new pbr::GeneratedClrTypeInfo(new[] {typeof(global::KafkaProtobufProducer.Data.OrderSide), }, null, new pbr::GeneratedClrTypeInfo[] {
+          new pbr::FileDescriptor[] { global::Google.Protobuf.WellKnownTypes.TimestampReflection.Descriptor, global::KafkaProtobufProducer.Data.OrderSideReflection.Descriptor, },
+          new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
             new pbr::GeneratedClrTypeInfo(typeof(global::KafkaProtobufProducer.Data.Order), global::KafkaProtobufProducer.Data.Order.Parser, new[]{ "OrderId", "Product", "Side", "Size", "Price", "EntryDate" }, null, null, null, null)
           }));
     }
     #endregion
 
   }
-  #region Enums
-  public enum OrderSide {
-    [pbr::OriginalName("Ask")] Ask = 0,
-    [pbr::OriginalName("Bid")] Bid = 1,
-  }
-
-  #endregion
-
   #region Messages
   public sealed partial class Order : pb::IMessage<Order>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -125,7 +116,7 @@ namespace KafkaProtobufProducer.Data {
 
     /// <summary>Field number for the "Side" field.</summary>
     public const int SideFieldNumber = 3;
-    private global::KafkaProtobufProducer.Data.OrderSide side_ = global::KafkaProtobufProducer.Data.OrderSide.Ask;
+    private global::KafkaProtobufProducer.Data.OrderSide side_ = global::KafkaProtobufProducer.Data.OrderSide.Unspecified;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::KafkaProtobufProducer.Data.OrderSide Side {
@@ -201,7 +192,7 @@ namespace KafkaProtobufProducer.Data {
       int hash = 1;
       if (OrderId != 0L) hash ^= OrderId.GetHashCode();
       if (Product.Length != 0) hash ^= Product.GetHashCode();
-      if (Side != global::KafkaProtobufProducer.Data.OrderSide.Ask) hash ^= Side.GetHashCode();
+      if (Side != global::KafkaProtobufProducer.Data.OrderSide.Unspecified) hash ^= Side.GetHashCode();
       if (Size != 0D) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(Size);
       if (Price != 0D) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(Price);
       if (entryDate_ != null) hash ^= EntryDate.GetHashCode();
@@ -231,7 +222,7 @@ namespace KafkaProtobufProducer.Data {
         output.WriteRawTag(18);
         output.WriteString(Product);
       }
-      if (Side != global::KafkaProtobufProducer.Data.OrderSide.Ask) {
+      if (Side != global::KafkaProtobufProducer.Data.OrderSide.Unspecified) {
         output.WriteRawTag(24);
         output.WriteEnum((int) Side);
       }
@@ -265,7 +256,7 @@ namespace KafkaProtobufProducer.Data {
         output.WriteRawTag(18);
         output.WriteString(Product);
       }
-      if (Side != global::KafkaProtobufProducer.Data.OrderSide.Ask) {
+      if (Side != global::KafkaProtobufProducer.Data.OrderSide.Unspecified) {
         output.WriteRawTag(24);
         output.WriteEnum((int) Side);
       }
@@ -297,7 +288,7 @@ namespace KafkaProtobufProducer.Data {
       if (Product.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(Product);
       }
-      if (Side != global::KafkaProtobufProducer.Data.OrderSide.Ask) {
+      if (Side != global::KafkaProtobufProducer.Data.OrderSide.Unspecified) {
         size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Side);
       }
       if (Size != 0D) {
@@ -327,7 +318,7 @@ namespace KafkaProtobufProducer.Data {
       if (other.Product.Length != 0) {
         Product = other.Product;
       }
-      if (other.Side != global::KafkaProtobufProducer.Data.OrderSide.Ask) {
+      if (other.Side != global::KafkaProtobufProducer.Data.OrderSide.Unspecified) {
         Side = other.Side;
       }
       if (other.Size != 0D) {

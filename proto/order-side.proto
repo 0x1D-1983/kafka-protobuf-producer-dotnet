@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package KafkaProtobufProducer.Data;
+
+option csharp_namespace = "KafkaProtobufProducer.Data";
+
+enum OrderSide {
+    UNSPECIFIED = 0;
+    ASK = 1;
+    BID = 2;
+}
