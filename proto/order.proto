@@ -5,13 +5,14 @@ package KafkaProtobufProducer.Data;
 option csharp_namespace = "KafkaProtobufProducer.Data";
 
 import "google/protobuf/timestamp.proto";
-import "order-side.proto";
+import "money.proto";
+import "order_side.proto";
   
 message Order {
     int64 OrderId = 1;
     string Product = 2;
     OrderSide Side = 3;
-    double Size = 4;
-    double Price = 5;
+    Money Size = 4;
+    Money Price = 5;
     google.protobuf.Timestamp EntryDate = 6;
 }

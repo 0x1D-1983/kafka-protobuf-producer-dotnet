@@ -25,14 +25,16 @@ namespace KafkaProtobufProducer.Data {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
             "CgtvcmRlci5wcm90bxIaS2Fma2FQcm90b2J1ZlByb2R1Y2VyLkRhdGEaH2dv",
-            "b2dsZS9wcm90b2J1Zi90aW1lc3RhbXAucHJvdG8aEG9yZGVyLXNpZGUucHJv",
-            "dG8iqgEKBU9yZGVyEg8KB09yZGVySWQYASABKAMSDwoHUHJvZHVjdBgCIAEo",
-            "CRIzCgRTaWRlGAMgASgOMiUuS2Fma2FQcm90b2J1ZlByb2R1Y2VyLkRhdGEu",
-            "T3JkZXJTaWRlEgwKBFNpemUYBCABKAESDQoFUHJpY2UYBSABKAESLQoJRW50",
-            "cnlEYXRlGAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIdqgIa",
-            "S2Fma2FQcm90b2J1ZlByb2R1Y2VyLkRhdGFiBnByb3RvMw=="));
+            "b2dsZS9wcm90b2J1Zi90aW1lc3RhbXAucHJvdG8aC21vbmV5LnByb3RvGhBv",
+            "cmRlcl9zaWRlLnByb3RvIvABCgVPcmRlchIPCgdPcmRlcklkGAEgASgDEg8K",
+            "B1Byb2R1Y3QYAiABKAkSMwoEU2lkZRgDIAEoDjIlLkthZmthUHJvdG9idWZQ",
+            "cm9kdWNlci5EYXRhLk9yZGVyU2lkZRIvCgRTaXplGAQgASgLMiEuS2Fma2FQ",
+            "cm90b2J1ZlByb2R1Y2VyLkRhdGEuTW9uZXkSMAoFUHJpY2UYBSABKAsyIS5L",
+            "YWZrYVByb3RvYnVmUHJvZHVjZXIuRGF0YS5Nb25leRItCglFbnRyeURhdGUY",
+            "BiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wQh2qAhpLYWZrYVBy",
+            "b3RvYnVmUHJvZHVjZXIuRGF0YWIGcHJvdG8z"));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
-          new pbr::FileDescriptor[] { global::Google.Protobuf.WellKnownTypes.TimestampReflection.Descriptor, global::KafkaProtobufProducer.Data.OrderSideReflection.Descriptor, },
+          new pbr::FileDescriptor[] { global::Google.Protobuf.WellKnownTypes.TimestampReflection.Descriptor, global::KafkaProtobufProducer.Data.MoneyReflection.Descriptor, global::KafkaProtobufProducer.Data.OrderSideReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
             new pbr::GeneratedClrTypeInfo(typeof(global::KafkaProtobufProducer.Data.Order), global::KafkaProtobufProducer.Data.Order.Parser, new[]{ "OrderId", "Product", "Side", "Size", "Price", "EntryDate" }, null, null, null, null)
           }));
@@ -78,8 +80,8 @@ namespace KafkaProtobufProducer.Data {
       orderId_ = other.orderId_;
       product_ = other.product_;
       side_ = other.side_;
-      size_ = other.size_;
-      price_ = other.price_;
+      size_ = other.size_ != null ? other.size_.Clone() : null;
+      price_ = other.price_ != null ? other.price_.Clone() : null;
       entryDate_ = other.entryDate_ != null ? other.entryDate_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
@@ -128,10 +130,10 @@ namespace KafkaProtobufProducer.Data {
 
     /// <summary>Field number for the "Size" field.</summary>
     public const int SizeFieldNumber = 4;
-    private double size_;
+    private global::KafkaProtobufProducer.Data.Money size_;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public double Size {
+    public global::KafkaProtobufProducer.Data.Money Size {
       get { return size_; }
       set {
         size_ = value;
@@ -140,10 +142,10 @@ namespace KafkaProtobufProducer.Data {
 
     /// <summary>Field number for the "Price" field.</summary>
     public const int PriceFieldNumber = 5;
-    private double price_;
+    private global::KafkaProtobufProducer.Data.Money price_;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public double Price {
+    public global::KafkaProtobufProducer.Data.Money Price {
       get { return price_; }
       set {
         price_ = value;
@@ -180,8 +182,8 @@ namespace KafkaProtobufProducer.Data {
       if (OrderId != other.OrderId) return false;
       if (Product != other.Product) return false;
       if (Side != other.Side) return false;
-      if (!pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.Equals(Size, other.Size)) return false;
-      if (!pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.Equals(Price, other.Price)) return false;
+      if (!object.Equals(Size, other.Size)) return false;
+      if (!object.Equals(Price, other.Price)) return false;
       if (!object.Equals(EntryDate, other.EntryDate)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
@@ -193,8 +195,8 @@ namespace KafkaProtobufProducer.Data {
       if (OrderId != 0L) hash ^= OrderId.GetHashCode();
       if (Product.Length != 0) hash ^= Product.GetHashCode();
       if (Side != global::KafkaProtobufProducer.Data.OrderSide.Unspecified) hash ^= Side.GetHashCode();
-      if (Size != 0D) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(Size);
-      if (Price != 0D) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(Price);
+      if (size_ != null) hash ^= Size.GetHashCode();
+      if (price_ != null) hash ^= Price.GetHashCode();
       if (entryDate_ != null) hash ^= EntryDate.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
@@ -226,13 +228,13 @@ namespace KafkaProtobufProducer.Data {
         output.WriteRawTag(24);
         output.WriteEnum((int) Side);
       }
-      if (Size != 0D) {
-        output.WriteRawTag(33);
-        output.WriteDouble(Size);
+      if (size_ != null) {
+        output.WriteRawTag(34);
+        output.WriteMessage(Size);
       }
-      if (Price != 0D) {
-        output.WriteRawTag(41);
-        output.WriteDouble(Price);
+      if (price_ != null) {
+        output.WriteRawTag(42);
+        output.WriteMessage(Price);
       }
       if (entryDate_ != null) {
         output.WriteRawTag(50);
@@ -260,13 +262,13 @@ namespace KafkaProtobufProducer.Data {
         output.WriteRawTag(24);
         output.WriteEnum((int) Side);
       }
-      if (Size != 0D) {
-        output.WriteRawTag(33);
-        output.WriteDouble(Size);
+      if (size_ != null) {
+        output.WriteRawTag(34);
+        output.WriteMessage(Size);
       }
-      if (Price != 0D) {
-        output.WriteRawTag(41);
-        output.WriteDouble(Price);
+      if (price_ != null) {
+        output.WriteRawTag(42);
+        output.WriteMessage(Price);
       }
       if (entryDate_ != null) {
         output.WriteRawTag(50);
@@ -291,11 +293,11 @@ namespace KafkaProtobufProducer.Data {
       if (Side != global::KafkaProtobufProducer.Data.OrderSide.Unspecified) {
         size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Side);
       }
-      if (Size != 0D) {
-        size += 1 + 8;
+      if (size_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Size);
       }
-      if (Price != 0D) {
-        size += 1 + 8;
+      if (price_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Price);
       }
       if (entryDate_ != null) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(EntryDate);
@@ -321,11 +323,17 @@ namespace KafkaProtobufProducer.Data {
       if (other.Side != global::KafkaProtobufProducer.Data.OrderSide.Unspecified) {
         Side = other.Side;
       }
-      if (other.Size != 0D) {
-        Size = other.Size;
+      if (other.size_ != null) {
+        if (size_ == null) {
+          Size = new global::KafkaProtobufProducer.Data.Money();
+        }
+        Size.MergeFrom(other.Size);
       }
-      if (other.Price != 0D) {
-        Price = other.Price;
+      if (other.price_ != null) {
+        if (price_ == null) {
+          Price = new global::KafkaProtobufProducer.Data.Money();
+        }
+        Price.MergeFrom(other.Price);
       }
       if (other.entryDate_ != null) {
         if (entryDate_ == null) {
@@ -360,12 +368,18 @@ namespace KafkaProtobufProducer.Data {
             Side = (global::KafkaProtobufProducer.Data.OrderSide) input.ReadEnum();
             break;
           }
-          case 33: {
-            Size = input.ReadDouble();
+          case 34: {
+            if (size_ == null) {
+              Size = new global::KafkaProtobufProducer.Data.Money();
+            }
+            input.ReadMessage(Size);
             break;
           }
-          case 41: {
-            Price = input.ReadDouble();
+          case 42: {
+            if (price_ == null) {
+              Price = new global::KafkaProtobufProducer.Data.Money();
+            }
+            input.ReadMessage(Price);
             break;
           }
           case 50: {
@@ -402,12 +416,18 @@ namespace KafkaProtobufProducer.Data {
             Side = (global::KafkaProtobufProducer.Data.OrderSide) input.ReadEnum();
             break;
           }
-          case 33: {
-            Size = input.ReadDouble();
+          case 34: {
+            if (size_ == null) {
+              Size = new global::KafkaProtobufProducer.Data.Money();
+            }
+            input.ReadMessage(Size);
             break;
           }
-          case 41: {
-            Price = input.ReadDouble();
+          case 42: {
+            if (price_ == null) {
+              Price = new global::KafkaProtobufProducer.Data.Money();
+            }
+            input.ReadMessage(Price);
             break;
           }
           case 50: {

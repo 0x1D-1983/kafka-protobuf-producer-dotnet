@@ -16,7 +16,7 @@ public class Worker : BackgroundService
         ILogger<Worker> logger,
         IOptionsMonitor<Kafka> config)
     {
-        _logger = logger;
+        _logger = logger;   
         _config = config.CurrentValue;
     }
 
@@ -42,8 +42,8 @@ public class Worker : BackgroundService
                 OrderId = 208,
                 Product = "AAPL",
                 Side = OrderSide.Bid,
-                Size = 100,
-                Price = 236.85,
+                Size = new Money { Currency = Currencies.EUR, Value=new DecimalValue(100m)},
+                Price = new Money { Currency = Currencies.EUR, Value=new DecimalValue(236.85m)},
                 EntryDate = Google.Protobuf.WellKnownTypes.Timestamp.FromDateTime(new DateTime(2025, 1, 10, 9, 0, 0, DateTimeKind.Utc))
             };
 
