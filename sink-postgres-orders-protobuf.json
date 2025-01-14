@@ -1,0 +1,25 @@
+{
+    "name": "sink-postgres-orders-protobuf",
+    "config": {
+      "value.converter.schema.registry.url": "http://schema-registry:8081",
+      "name": "sink-postgres-orders-protobuf",
+      "connector.class": "io.confluent.connect.jdbc.JdbcSinkConnector",
+      "tasks.max": "1",
+      "value.converter": "io.confluent.connect.protobuf.ProtobufConverter",
+      "topics": "orders17",
+      "connection.url": "jdbc:postgresql://postgres:5432/postgres",
+      "connection.user": "postgres",
+      "connection.password": "qe3cf5UF87t9xRWPBX4TCN",
+      "insert.mode": "upsert",
+      "table.name.format": "public.orders17",
+      "pk.mode": "record_value",
+      "pk.fields": "OrderId",
+      "auto.create": "true",
+      "auto.evolve": "true",
+      "transforms": "flatten,dropPrefix",
+      "transforms.flatten.type": "org.apache.kafka.connect.transforms.Flatten$Value",
+      "transforms.dropPrefix.type": "org.apache.kafka.connect.transforms.RegexRouter",
+      "transforms.dropPrefix.regex": "dbo.*",
+      "transforms.dropPrefix.replacement": "$1"
+    }
+  }

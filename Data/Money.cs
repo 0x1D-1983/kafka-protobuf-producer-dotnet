@@ -29,8 +29,8 @@ namespace KafkaProtobufProducer.Data {
             "YWZrYVByb3RvYnVmUHJvZHVjZXIuRGF0YS5EZWNpbWFsVmFsdWUSNgoIY3Vy",
             "cmVuY3kYAiABKAsyJC5LYWZrYVByb3RvYnVmUHJvZHVjZXIuRGF0YS5DdXJy",
             "ZW5jeSJJCghDdXJyZW5jeRIMCgRjb2RlGAEgASgJEgwKBG5hbWUYAiABKAkS",
-            "DgoGc3ltYm9sGAMgASgJEhEKCXByZWNpc2lvbhgEIAEoBUIfSAGqAhpLYWZr",
-            "YVByb3RvYnVmUHJvZHVjZXIuRGF0YWIGcHJvdG8z"));
+            "DgoGc3ltYm9sGAMgASgJEhEKCXByZWNpc2lvbhgEIAEoBUIdqgIaS2Fma2FQ",
+            "cm90b2J1ZlByb2R1Y2VyLkRhdGFiBnByb3RvMw=="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::KafkaProtobufProducer.Data.DecimalValueReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
