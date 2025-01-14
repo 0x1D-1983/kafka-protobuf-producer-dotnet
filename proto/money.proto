@@ -4,7 +4,7 @@ package KafkaProtobufProducer.Data;
 
 option csharp_namespace = "KafkaProtobufProducer.Data";
 
-// option optimize_for = SPEED;
+option optimize_for = SPEED;
 
 import "decimal_value.proto";
 

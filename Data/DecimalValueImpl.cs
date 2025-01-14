@@ -1,5 +1,3 @@
-using System;
-
 namespace KafkaProtobufProducer.Data
 {
     public partial class DecimalValue

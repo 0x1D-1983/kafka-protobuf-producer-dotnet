@@ -7,7 +7,7 @@
     protoc --proto_path=./proto --csharp_out=./Data order_side.proto
     protoc --proto_path=./proto --csharp_out=./Data order.proto
 
-## Notes on Protobuf enums
+## Protobuf enums
 
 In proto3, the first value defined in an enum definition must have the value zero and should have the name UNSPECIFIED or UNKNOWN
 
